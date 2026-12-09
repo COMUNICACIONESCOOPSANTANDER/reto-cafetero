@@ -2640,7 +2640,13 @@ async function bloquearPorAbandono(motivo = "salida_de_la_aplicacion") {
 
   
 
-    // El intento queda marcado en el servidor como expirado. 
+    // Guardar la semana antes de limpiar la dinámica actual. 
+
+    const semanaIdAbandonada = dinamicaActual?.week_id || null; 
+
+  
+
+    // El intento queda marcado en el servidor como expirado y en cero. 
 
     intentoId = null; 
 
@@ -2660,15 +2666,15 @@ async function bloquearPorAbandono(motivo = "salida_de_la_aplicacion") {
 
   
 
-    mostrar("pantalla-dinamicas"); 
+    if (participanteId && semanaIdAbandonada) { 
 
-  
+      // Recargar las dinámicas para mostrar el reto como bloqueado. 
 
-    if (participanteId && semanaAbandonada) { 
+      await cargarDinamicas(semanaIdAbandonada); 
 
-      // Actualiza la lista para mostrar el reto como bloqueado. 
+    } else { 
 
-      await cargarDinamicas(semanaAbandonada); 
+      mostrar("pantalla-dinamicas"); 
 
     } 
 
@@ -2748,4 +2754,4 @@ console.log(
 
   "RETO CAFETERO: sistema de cuentas, horarios, dinámicas y clasificación cargado." 
 
-);
+); 
