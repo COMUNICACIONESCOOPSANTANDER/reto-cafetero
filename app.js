@@ -1150,6 +1150,14 @@ async function cargarDinamicas(semanaId) {
 
   
 
+      // Un reto completado o abandonado permite desbloquear el siguiente. 
+
+      // El reto abandonado permanece bloqueado y no se puede repetir. 
+
+      const resuelta = completada || bloqueadaPorAbandono; 
+
+  
+
       const horario = obtenerEstadoHorario(dinamica); 
 
       const desbloqueada = anterioresCompletadas; 
@@ -1332,7 +1340,7 @@ async function cargarDinamicas(semanaId) {
 
       anterioresCompletadas = 
 
-        anterioresCompletadas && completada; 
+        anterioresCompletadas && resuelta; 
 
     }); 
 
